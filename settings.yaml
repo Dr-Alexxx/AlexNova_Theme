@@ -158,7 +158,7 @@ spec:
           label: 卡片显示分类
           value: true
         - $formkit: switch
-          name: show_tags
+          name: show_card_tags
           label: 卡片显示标签
           value: true
 
@@ -173,7 +173,7 @@ spec:
           label: 作者卡片
           value: true
         - $formkit: switch
-          name: show_tags
+          name: show_tag_cloud
           label: 标签云
           value: true
         - $formkit: switch
@@ -181,7 +181,7 @@ spec:
           label: 热门文章
           value: true
         - $formkit: switch
-          name: show_stats
+          name: show_site_stats
           label: 站点计数
           value: false
         - $formkit: switch

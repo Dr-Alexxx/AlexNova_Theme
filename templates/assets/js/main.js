@@ -39,22 +39,77 @@
   function initDrawer() {
     var drawer = $("#nav-drawer");
     if (!drawer) return;
+    var panel = $(".drawer-panel", drawer);
     var openers = $$("[data-drawer-open]");
     var closers = $$("[data-drawer-close]", drawer);
+    var lastFocus = null;
+
+    function isOpen() {
+      return drawer.classList.contains("is-open");
+    }
+
+    function setOpeners(expanded) {
+      openers.forEach(function (b) {
+        b.setAttribute("aria-expanded", expanded ? "true" : "false");
+      });
+    }
+
+    function focusable() {
+      if (!panel) return [];
+      return $$('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])', panel)
+        .filter(function (el) { return el.offsetParent !== null; });
+    }
 
     function open() {
+      if (isOpen()) return;
+      var active = document.activeElement;
+      lastFocus = active && active !== document.body ? active : null;
       drawer.classList.add("is-open");
-      document.body.style.overflow = "hidden";
+      drawer.setAttribute("aria-hidden", "false");
+      document.body.classList.add("drawer-open");
+      setOpeners(true);
+      var first = focusable()[0];
+      if (first) first.focus();
     }
+
     function close() {
+      if (!isOpen()) return;
       drawer.classList.remove("is-open");
-      document.body.style.overflow = "";
+      drawer.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("drawer-open");
+      setOpeners(false);
+      var target = lastFocus || openers[0];
+      if (target && typeof target.focus === "function") target.focus();
+      lastFocus = null;
     }
+
     openers.forEach(function (b) { b.addEventListener("click", open); });
     closers.forEach(function (b) { b.addEventListener("click", close); });
+
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") close();
+      if (!isOpen()) return;
+      if (e.key === "Escape") { close(); return; }
+      if (e.key !== "Tab") return;
+      var items = focusable();
+      if (!items.length) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     });
+
+    /* 视口切回桌面端时关闭抽屉，避免 body 一直锁滚动 */
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(min-width: 961px)");
+      var onChange = function (e) { if (e.matches) close(); };
+      if (mq.addEventListener) mq.addEventListener("change", onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+    }
   }
 
   /* ---------- dropdown ---------- */

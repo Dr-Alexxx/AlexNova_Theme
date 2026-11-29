@@ -114,6 +114,7 @@ a:hover { color: var(--accent-ink); }
   position: sticky;
   top: 0;
   z-index: 50;
+  background: var(--bg); /* 不支持 color-mix() 的旧浏览器回退为不透明背景 */
   background: color-mix(in srgb, var(--bg) 84%, transparent);
   backdrop-filter: blur(14px) saturate(140%);
   border-bottom: 1px solid var(--border);
@@ -242,10 +243,12 @@ html[data-theme="light"] .theme-toggle .moon { display: none; }
 /* mobile drawer */
 .nav-burger { display: none; }
 
+body.drawer-open { overflow: hidden; }
+
 .drawer {
   position: fixed;
   inset: 0;
-  z-index: 80;
+  z-index: 95; /* 高于 .progress-bar(90)，避免文章页打开抽屉时顶部进度条盖在遮罩上 */
   display: none;
 }
 
@@ -261,12 +264,24 @@ html[data-theme="light"] .theme-toggle .moon { display: none; }
   width: min(300px, 82vw);
   background: var(--bg-soft);
   border-left: 1px solid var(--border);
-  padding: 22px;
+  padding: max(22px, env(safe-area-inset-top, 0px)) 22px
+    max(22px, env(safe-area-inset-bottom, 0px));
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   animation: drawer-in 0.2s ease;
 }
 
 @keyframes drawer-in { from { transform: translateX(100%); } to { transform: none; } }
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
 
 .drawer-title {
   font-family: var(--font-mono);
@@ -756,6 +771,11 @@ main { min-width: 0; }
 
 pre:hover .copy-btn,
 .copy-btn:focus-visible { opacity: 1; }
+
+/* 触屏设备没有 hover，复制按钮直接常驻显示 */
+@media (hover: none) {
+  .copy-btn { opacity: 0.9; }
+}
 
 .copy-btn:hover { color: var(--accent-ink); border-color: var(--accent-line); }
 

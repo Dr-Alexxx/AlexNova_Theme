@@ -1,100 +1,105 @@
-<header class="site-header" th:fragment="header"
-        th:with="nav=${theme.config.nav},
-                 basic=${theme.config.basic},
-                 onHome=${nav?.show_home ?: true},
-                 onArchives=${nav?.show_archives ?: true},
-                 onTags=${nav?.show_tags ?: true},
-                 onCategories=${nav?.show_categories ?: true},
-                 onAbout=${nav?.show_about ?: false},
-                 onLinks=${nav?.show_links ?: false},
-                 onProjects=${nav?.show_projects ?: false},
-                 onGuestbook=${nav?.show_guestbook ?: false},
-                 onSearch=${nav?.show_search ?: false},
-                 onTimeline=${nav?.show_timeline ?: false},
-                 onBookmarks=${nav?.show_bookmarks ?: false},
-                 onStats=${nav?.show_stats ?: false},
-                 hasMore=${onAbout or onLinks or onProjects or onGuestbook or onSearch or onTimeline or onBookmarks or onStats},
-                 moreLabel=${#strings.isEmpty(nav?.custom_label) ? '更多' : nav.custom_label},
-">
-  <div class="wrap nav">
-    <a class="brand" th:href="@{/}">
-      <img class="brand-mark" th:if="${!#strings.isEmpty(site.logo)}" th:src="${site.logo}" alt="">
-      <img class="brand-mark" th:if="${#strings.isEmpty(site.logo)}" th:src="@{/assets/img/mark.png}" alt="">
-      <span class="brand-name" th:text="${#strings.isEmpty(site.title) ? 'AlexNova' : site.title}">AlexNova</span>
-      <span class="brand-sub"
-            th:if="${!#strings.isEmpty(basic?.site_subtitle)}"
-            th:text="|/ ${basic.site_subtitle}|">/ DEVLOG</span>
-    </a>
+<th:block th:fragment="header"
+          th:with="nav=${theme.config.nav},
+                   basic=${theme.config.basic},
+                   onHome=${nav?.show_home ?: true},
+                   onArchives=${nav?.show_archives ?: true},
+                   onTags=${nav?.show_tags ?: true},
+                   onCategories=${nav?.show_categories ?: true},
+                   onAbout=${nav?.show_about ?: false},
+                   onLinks=${nav?.show_links ?: false},
+                   onProjects=${nav?.show_projects ?: false},
+                   onGuestbook=${nav?.show_guestbook ?: false},
+                   onSearch=${nav?.show_search ?: false},
+                   onTimeline=${nav?.show_timeline ?: false},
+                   onBookmarks=${nav?.show_bookmarks ?: false},
+                   onStats=${nav?.show_stats ?: false},
+                   hasMore=${onAbout or onLinks or onProjects or onGuestbook or onSearch or onTimeline or onBookmarks or onStats},
+                   moreLabel=${#strings.isEmpty(nav?.custom_label) ? '更多' : nav.custom_label}">
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" th:href="@{/}">
+        <img class="brand-mark" th:if="${!#strings.isEmpty(site.logo)}" th:src="${site.logo}" alt="">
+        <img class="brand-mark" th:if="${#strings.isEmpty(site.logo)}" th:src="@{/assets/img/mark.png}" alt="">
+        <span class="brand-name" th:text="${#strings.isEmpty(site.title) ? 'AlexNova' : site.title}">AlexNova</span>
+        <span class="brand-sub"
+              th:if="${!#strings.isEmpty(basic?.site_subtitle)}"
+              th:text="|/ ${basic.site_subtitle}|">/ DEVLOG</span>
+      </a>
 
-    <nav class="nav-links" aria-label="主导航">
-      <a th:if="${onHome}" th:href="@{/}"
-         th:classappend="${(_templateId == 'index') ? 'is-active' : ''}">首页</a>
-      <a th:if="${onArchives}" th:href="@{${site.routes?.archivesUri ?: '/archives'}}"
-         th:classappend="${(_templateId == 'archives') ? 'is-active' : ''}">归档</a>
-      <a th:if="${onTags}" th:href="@{${site.routes?.tagsUri ?: '/tags'}}"
-         th:classappend="${(_templateId == 'tags' or _templateId == 'tag') ? 'is-active' : ''}">标签</a>
-      <a th:if="${onCategories}" th:href="@{${site.routes?.categoriesUri ?: '/categories'}}"
-         th:classappend="${(_templateId == 'categories' or _templateId == 'category') ? 'is-active' : ''}">分类</a>
+      <nav class="nav-links" aria-label="主导航">
+        <a th:if="${onHome}" th:href="@{/}"
+           th:classappend="${(_templateId == 'index') ? 'is-active' : ''}">首页</a>
+        <a th:if="${onArchives}" th:href="@{${site.routes?.archivesUri ?: '/archives'}}"
+           th:classappend="${(_templateId == 'archives') ? 'is-active' : ''}">归档</a>
+        <a th:if="${onTags}" th:href="@{${site.routes?.tagsUri ?: '/tags'}}"
+           th:classappend="${(_templateId == 'tags' or _templateId == 'tag') ? 'is-active' : ''}">标签</a>
+        <a th:if="${onCategories}" th:href="@{${site.routes?.categoriesUri ?: '/categories'}}"
+           th:classappend="${(_templateId == 'categories' or _templateId == 'category') ? 'is-active' : ''}">分类</a>
 
-      <div class="nav-dropdown" th:if="${hasMore}" data-dropdown>
-        <button type="button" aria-haspopup="true">
-          <span th:text="${moreLabel}">更多</span>
-          <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-            <path d="M2 4.5L6 8l4-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <div class="nav-dropdown" th:if="${hasMore}" data-dropdown>
+          <button type="button" aria-haspopup="true">
+            <span th:text="${moreLabel}">更多</span>
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2 4.5L6 8l4-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="dropdown-menu">
+            <a th:if="${onAbout}" th:href="@{/about}">关于</a>
+            <a th:if="${onLinks}" th:href="@{/links}">友链</a>
+            <a th:if="${onProjects}" th:href="@{/projects}">项目</a>
+            <a th:if="${onTimeline}" th:href="@{/timeline}">时间轴</a>
+            <a th:if="${onBookmarks}" th:href="@{/bookmarks}">书签导航</a>
+            <a th:if="${onGuestbook}" th:href="@{/guestbook}">留言板</a>
+            <a th:if="${onStats}" th:href="@{/stats}">站点统计</a>
+            <a th:if="${onSearch}" th:href="@{/search}">搜索</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="nav-right">
+        <a class="icon-btn" th:if="${onSearch and pluginFinder.available('PluginSearchWidget')}"
+           href="javascript:SearchWidget.open()" aria-label="搜索" title="搜索">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </a>
+        <a class="icon-btn" th:if="${onSearch and !pluginFinder.available('PluginSearchWidget')}"
+           th:href="@{/search}" aria-label="搜索">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </a>
+
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换主题">
+          <svg class="moon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <svg class="sun" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.6" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M16 4l-1.4 1.4M5.4 14.6L4 16"
+                  stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
         </button>
-        <div class="dropdown-menu">
-          <a th:if="${onAbout}" th:href="@{/about}">关于</a>
-          <a th:if="${onLinks}" th:href="@{/links}">友链</a>
-          <a th:if="${onProjects}" th:href="@{/projects}">项目</a>
-          <a th:if="${onTimeline}" th:href="@{/timeline}">时间轴</a>
-          <a th:if="${onBookmarks}" th:href="@{/bookmarks}">书签导航</a>
-          <a th:if="${onGuestbook}" th:href="@{/guestbook}">留言板</a>
-          <a th:if="${onStats}" th:href="@{/stats}">站点统计</a>
-          <a th:if="${onSearch}" th:href="@{/search}">搜索</a>
-        </div>
+
+        <button class="icon-btn nav-burger" type="button" data-drawer-open
+                aria-label="打开菜单" aria-controls="nav-drawer" aria-expanded="false">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
       </div>
-    </nav>
-
-    <div class="nav-right">
-      <a class="icon-btn" th:if="${onSearch and pluginFinder.available('PluginSearchWidget')}"
-         href="javascript:SearchWidget.open()" aria-label="搜索" title="搜索">
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6"/>
-          <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-        </svg>
-      </a>
-      <a class="icon-btn" th:if="${onSearch and !pluginFinder.available('PluginSearchWidget')}"
-         th:href="@{/search}" aria-label="搜索">
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6"/>
-          <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-        </svg>
-      </a>
-
-      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换主题">
-        <svg class="moon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-        </svg>
-        <svg class="sun" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <circle cx="10" cy="10" r="3.6" stroke="currentColor" stroke-width="1.6"/>
-          <path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M16 4l-1.4 1.4M5.4 14.6L4 16"
-                stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-        </svg>
-      </button>
-
-      <button class="icon-btn nav-burger" type="button" data-drawer-open aria-label="打开菜单">
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-        </svg>
-      </button>
     </div>
-  </div>
+  </header>
 
-  <div class="drawer" id="nav-drawer">
+  <!-- 注意：抽屉必须放在 .site-header 外面。
+       .site-header 使用了 backdrop-filter，它会让 position: fixed 的后代元素
+       改为相对 header 定位（containing block），导致抽屉只剩页头高度、内容被裁切。 -->
+  <div class="drawer" id="nav-drawer" aria-hidden="true">
     <div class="drawer-mask" data-drawer-close></div>
     <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="导航菜单">
-      <div style="display:flex;align-items:center;justify-content:space-between">
+      <div class="drawer-head">
         <strong th:text="${#strings.isEmpty(site.title) ? 'AlexNova' : site.title}">AlexNova</strong>
         <button class="icon-btn" type="button" data-drawer-close aria-label="关闭">
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -120,4 +125,4 @@
       <a th:if="${onSearch}" th:href="@{/search}">搜索<span>→</span></a>
     </div>
   </div>
-</header>
+</th:block>

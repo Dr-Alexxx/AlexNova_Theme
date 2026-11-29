@@ -4,14 +4,14 @@
   <meta name="theme-color" content="#0f1216">
   <meta name="color-scheme" content="dark light">
 
-  <link rel="icon" th:if="${!#strings.isEmpty(site.favicon)}" th:href="${site.favicon}">
+  <!-- favicon 由 Halo 在站点设置中存在时自动注入，这里只提供主题自带兜底图标 -->
   <link rel="icon" th:if="${#strings.isEmpty(site.favicon)}" th:href="@{/assets/img/favicon.png}">
 
   <link rel="alternate" type="application/rss+xml"
         th:href="${#strings.isEmpty(theme.config.basic?.social_rss) ? '/rss.xml' : theme.config.basic.social_rss}"
         th:title="${site.title}">
 
-  <link rel="stylesheet" th:href="@{/assets/css/main.css}">
+  <link rel="stylesheet" th:href="@{/assets/css/main.css?v={v}(v=${theme.spec.version})}">
 
   <style th:text="|:root{--accent:${theme.config.appearance?.accent_color ?: '#5ee0c0'};--content-w:${theme.config.appearance?.content_width ?: '1180'}px;--radius:${theme.config.appearance?.radius ?: '13'}px}|"></style>
 
@@ -26,6 +26,8 @@
         : def);
       document.documentElement.dataset.theme = mode;
       if (mono) document.documentElement.classList.add("is-mono");
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", mode === "light" ? "#f5f6f8" : "#0f1216");
     })();
   </script>
 </th:block>

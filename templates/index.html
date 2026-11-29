@@ -3,7 +3,7 @@
 <head th:replace="~{modules/head :: head('')}"></head>
 <body th:classappend="${(theme.config.sidebar?.mobile_visible ?: false) ? 'mobile-sidebar' : ''}" th:with="sb=${theme.config.sidebar},
                home=${theme.config.home},
-               hasSidebar=${(sb?.show_author ?: true) or (sb?.show_tags ?: true) or (sb?.show_hot ?: true) or (sb?.show_stats ?: false)},
+               hasSidebar=${(sb?.show_author ?: true) or (sb?.show_tag_cloud ?: true) or (sb?.show_hot ?: true) or (sb?.show_site_stats ?: false)},
                columns=${home?.columns ?: '2'},
                rss=${#strings.isEmpty(theme.config.basic?.social_rss) ? '/rss.xml' : theme.config.basic.social_rss}">
 <div th:replace="~{modules/header :: header}"></div>
@@ -40,8 +40,6 @@
 </div>
 
 <div th:replace="~{modules/footer :: footer}"></div>
-
-<script th:src="@{/assets/js/highlight.min.js}" defer></script>
-<script th:src="@{/assets/js/main.js}" defer></script>
+<script th:src="@{/assets/js/main.js?v={v}(v=${theme.spec.version})}" defer></script>
 </body>
 </html>

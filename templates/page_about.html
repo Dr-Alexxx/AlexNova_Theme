@@ -41,6 +41,6 @@
 
 <div th:replace="~{modules/footer :: footer}"></div>
 
-<script th:src="@{/assets/js/main.js}" defer></script>
+<script th:src="@{/assets/js/main.js?v={v}(v=${theme.spec.version})}" defer></script>
 </body>
 </html>
