@@ -57,7 +57,15 @@
     </nav>
 
     <div class="nav-right">
-      <a class="icon-btn" th:if="${onSearch}" th:href="@{/search}" aria-label="搜索">
+      <a class="icon-btn" th:if="${onSearch and pluginFinder.available('PluginSearchWidget')}"
+         href="javascript:SearchWidget.open()" aria-label="搜索" title="搜索">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </a>
+      <a class="icon-btn" th:if="${onSearch and !pluginFinder.available('PluginSearchWidget')}"
+         th:href="@{/search}" aria-label="搜索">
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6"/>
           <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>

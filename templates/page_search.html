@@ -6,27 +6,7 @@
 
 <div class="wrap layout no-sidebar" th:if="${enabled}">
   <main>
-    <div class="section-head">
-      <h2>搜索</h2>
-      <span class="slash">// search</span>
-      <div class="rule"></div>
-    </div>
-
-    <div class="search-box">
-      <input id="search-input" class="search-input" type="search"
-             placeholder="输入标题或摘要里的关键词…" autocomplete="off" autofocus>
-    </div>
-    <div class="search-hint" id="search-hint">加载索引中…</div>
-
-    <div id="search-results"></div>
-
-    <div id="search-source" hidden>
-      <div data-post="" th:each="p : ${postFinder.listAll()}"
-           th:attr="data-url=${p.status.permalink},
-                    data-title=${p.spec.title},
-                    data-excerpt=${p.status.excerpt},
-                    data-date=${#temporals.format(p.spec.publishTime, 'yyyy-MM-dd')}"></div>
-    </div>
+    <div th:replace="~{modules/search-body :: box}"></div>
 
     <div class="page-card" style="margin-top:26px"
          th:if="${singlePage.content != null and !#strings.isEmpty(singlePage.content.content)}">
