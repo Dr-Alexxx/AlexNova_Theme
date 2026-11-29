@@ -13,7 +13,7 @@ spec:
   issues: https://github.com/Dr-Alexxx/AlexNova_Theme/issues
   settingName: "theme-alexnova-setting"
   configMapName: "theme-alexnova-configmap"
-  version: 1.0.0
+  version: 1.0.1
   requires: ">=2.24.1"
   license:
     - name: "MIT"
