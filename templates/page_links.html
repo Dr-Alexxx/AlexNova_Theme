@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" data-theme="dark">
+<head th:replace="~{modules/head :: head(${singlePage.spec.title})}"></head>
+<body th:with="enabled=${theme.config.nav?.show_links ?: false},
+               links=${theme.config.data?.links}">
+<div th:replace="~{modules/header :: header}"></div>
+
+<div class="wrap layout no-sidebar" th:if="${enabled}">
+  <main>
+    <div class="section-head">
+      <h2 th:text="${singlePage.spec.title}">友链</h2>
+      <span class="slash">// links</span>
+      <div class="rule"></div>
+      <span class="aside-link" th:text="|共 ${links == null ? 0 : #lists.size(links)} 个|">共 0 个</span>
+    </div>
+
+    <div class="grid-2">
+      <a class="link-card" th:each="l : ${links}" th:href="${l.url}" target="_blank" rel="noopener"
+         th:if="${!#strings.isEmpty(l.name)}">
+        <span class="link-avatar">
+          <img th:if="${!#strings.isEmpty(l.avatar)}" th:src="${l.avatar}" alt="" loading="lazy">
+          <span th:if="${#strings.isEmpty(l.avatar)}"
+                th:text="${#strings.substring(l.name, 0, 1)}">A</span>
+        </span>
+        <span style="min-width:0">
+          <h4 th:text="${l.name}">站点名</h4>
+          <p th:text="${#strings.isEmpty(l.desc) ? l.url : l.desc}">介绍</p>
+        </span>
+      </a>
+    </div>
+
+    <div class="empty" th:if="${links == null or #lists.isEmpty(links)}">
+      <strong>还没有友链</strong>
+      去「主题设置 → 页面数据 → 友链」里添加。
+    </div>
+
+    <div class="page-card" style="margin-top:22px"
+         th:if="${singlePage.content != null and !#strings.isEmpty(singlePage.content.content)}">
+      <div class="post-body" th:utext="${singlePage.content.content}">友链说明</div>
+    </div>
+  </main>
+</div>
+
+<div class="wrap" th:unless="${enabled}">
+  <div th:replace="~{modules/disabled :: panel('友链', '请在主题设置 → 导航开关里打开「友链」。')}"></div>
+</div>
+
+<div th:replace="~{modules/footer :: footer}"></div>
+
+<script th:src="@{/assets/js/main.js}" defer></script>
+</body>
+</html>

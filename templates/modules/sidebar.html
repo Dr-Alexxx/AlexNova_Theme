@@ -1,0 +1,70 @@
+<aside class="sidebar" th:fragment="sidebar"
+       th:with="sb=${theme.config.sidebar},
+                basic=${theme.config.basic},
+                showAuthor=${sb?.show_author ?: true},
+                showTags=${sb?.show_tags ?: true},
+                showHot=${sb?.show_hot ?: true},
+                showStats=${sb?.show_stats ?: false},
+                avatar=${basic?.author_avatar},
+                name=${#strings.isEmpty(basic?.author_name) ? site.title : basic.author_name},
+                initial=${#strings.isEmpty(basic?.author_name) ? 'A' : #strings.substring(basic.author_name, 0, 1)}">
+
+  <div class="panel author-panel" th:if="${showAuthor}">
+    <div class="avatar">
+      <img th:if="${!#strings.isEmpty(avatar)}" th:src="${avatar}" alt="" loading="lazy">
+      <img th:if="${#strings.isEmpty(avatar)}" th:src="@{/assets/img/avatar-default.webp}" alt="" loading="lazy">
+    </div>
+    <div class="author-name" th:text="${name}">AlexNova</div>
+    <div class="author-handle" th:text="|@${#strings.toLowerCase(name)}|">@alexnova</div>
+    <p class="author-bio"
+       th:if="${!#strings.isEmpty(basic?.author_bio)}"
+       th:text="${basic.author_bio}">写代码，也写下为什么。</p>
+
+    <div class="stats" th:if="${showStats}" th:with="s=${siteStatsFinder.getStats()}">
+      <div><b th:text="${s != null ? s.post : 0}">0</b><span>POSTS</span></div>
+      <div><b th:text="${s != null ? s.visit : 0}">0</b><span>VIEWS</span></div>
+      <div><b th:text="${s != null ? s.comment : 0}">0</b><span>COMMENTS</span></div>
+    </div>
+
+    <div class="socials">
+      <a th:if="${!#strings.isEmpty(basic?.social_github)}" th:href="${basic.social_github}"
+         target="_blank" rel="noopener" aria-label="GitHub">GH</a>
+      <a th:if="${!#strings.isEmpty(basic?.social_twitter)}" th:href="${basic.social_twitter}"
+         target="_blank" rel="noopener" aria-label="X">X</a>
+      <a th:if="${!#strings.isEmpty(basic?.social_email)}" th:href="|mailto:${basic.social_email}|"
+         aria-label="Email">@</a>
+      <a th:href="${#strings.isEmpty(basic?.social_rss) ? '/rss.xml' : basic.social_rss}"
+         target="_blank" rel="noopener" aria-label="RSS">RS</a>
+    </div>
+  </div>
+
+  <div class="panel" th:if="${showTags}" th:with="tags=${tagFinder.listAll()}">
+    <div class="panel-title">标签</div>
+    <div class="tag-cloud" th:if="${tags != null and !#lists.isEmpty(tags)}">
+      <a th:each="t, ts : ${tags}" th:if="${ts.index < 16}"
+         th:href="@{${t.status.permalink}}" th:text="${t.spec.displayName}">Rust</a>
+    </div>
+    <div class="empty" th:if="${tags == null or #lists.isEmpty(tags)}" style="padding:16px 8px;font-size:12px">还没有标签</div>
+  </div>
+
+  <div class="panel" th:if="${showHot}" th:with="hots=${postFinder.random(5)}">
+    <div class="panel-title">随机推荐</div>
+    <div class="hot-list" th:if="${hots != null and !#lists.isEmpty(hots)}">
+      <a th:each="p, ps : ${hots}" th:href="@{${p.status.permalink}}">
+        <span class="idx" th:text="${#numbers.formatInteger(ps.count,2)}">01</span>
+        <span th:text="${p.spec.title}">标题</span>
+      </a>
+    </div>
+    <div class="empty" th:if="${hots == null or #lists.isEmpty(hots)}" style="padding:16px 8px;font-size:12px">还没有文章</div>
+  </div>
+
+  <div class="panel" th:if="${showStats}" th:with="s=${siteStatsFinder.getStats()}">
+    <div class="panel-title">站点</div>
+    <div class="hot-list">
+      <a th:href="@{/}"><span>文章</span><span style="margin-left:auto" th:text="${s != null ? s.post : 0}">0</span></a>
+      <a th:href="@{/}"><span>分类</span><span style="margin-left:auto" th:text="${s != null ? s.category : 0}">0</span></a>
+      <a th:href="@{/}"><span>访问</span><span style="margin-left:auto" th:text="${s != null ? s.visit : 0}">0</span></a>
+      <a th:href="@{/}"><span>评论</span><span style="margin-left:auto" th:text="${s != null ? s.comment : 0}">0</span></a>
+    </div>
+  </div>
+</aside>

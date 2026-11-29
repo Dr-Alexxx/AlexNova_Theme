@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" data-theme="dark">
+<head th:replace="~{modules/head :: head('分类')}"></head>
+<body th:with="enabled=${theme.config.nav?.show_categories ?: true}">
+<div th:replace="~{modules/header :: header}"></div>
+
+<div class="wrap layout no-sidebar" th:if="${enabled}">
+  <main>
+    <div class="section-head">
+      <h2>分类</h2>
+      <span class="slash">// categories</span>
+      <div class="rule"></div>
+      <span class="aside-link" th:text="|共 ${categories == null ? 0 : #lists.size(categories)} 个|">共 0 个</span>
+    </div>
+
+    <div class="category-grid" th:if="${categories != null and !#lists.isEmpty(categories)}">
+      <div class="category-card" th:each="c : ${categories}">
+        <div class="top">
+          <h3><a th:href="@{${c.status.permalink}}" th:text="${c.spec.displayName}">分类</a></h3>
+          <span class="count" th:text="|${c.postCount} 篇|">0 篇</span>
+        </div>
+        <p th:if="${!#strings.isEmpty(c.spec.description)}" th:text="${c.spec.description}">描述</p>
+        <div class="sub" th:if="${c.children != null and !#lists.isEmpty(c.children)}">
+          <a class="chip" th:each="ch : ${c.children}" th:href="@{${ch.status.permalink}}"
+             th:text="${ch.spec.displayName}">子分类</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty" th:if="${categories == null or #lists.isEmpty(categories)}">
+      <strong>还没有分类</strong>
+      在文章里创建分类后，这里会自动汇总。
+    </div>
+  </main>
+</div>
+
+<div class="wrap" th:unless="${enabled}">
+  <div th:replace="~{modules/disabled :: panel('分类', '请在主题设置 → 导航开关里打开「分类」。')}"></div>
+</div>
+
+<div th:replace="~{modules/footer :: footer}"></div>
+
+<script th:src="@{/assets/js/main.js}" defer></script>
+</body>
+</html>

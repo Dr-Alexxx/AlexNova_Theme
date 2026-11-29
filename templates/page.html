@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" data-theme="dark">
+<head th:replace="~{modules/head :: head(${singlePage.spec.title})}"></head>
+<body>
+<div th:replace="~{modules/header :: header}"></div>
+
+<div class="wrap layout no-sidebar">
+  <main>
+    <article class="page-card">
+      <header class="page-head">
+        <h1 th:text="${singlePage.spec.title}">页面标题</h1>
+        <p class="mono" style="font-size:12px"
+           th:text="${#temporals.format(singlePage.spec.publishTime, 'yyyy-MM-dd')}">2026-11-29</p>
+      </header>
+
+      <div class="post-body" th:utext="${singlePage.content.content}">页面内容</div>
+
+      <div class="comments" th:if="${theme.config.post?.show_comment ?: true}">
+        <halo:comment group="content.halo.run" kind="SinglePage" th:name="${singlePage.metadata.name}"></halo:comment>
+      </div>
+    </article>
+  </main>
+</div>
+
+<div th:replace="~{modules/footer :: footer}"></div>
+
+<script th:src="@{/assets/js/highlight.min.js}" defer></script>
+<script th:src="@{/assets/js/main.js}" defer></script>
+</body>
+</html>

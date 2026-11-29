@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" data-theme="dark">
+<head th:replace="~{modules/head :: head(${singlePage.spec.title})}"></head>
+<body th:with="enabled=${theme.config.nav?.show_guestbook ?: false}">
+<div th:replace="~{modules/header :: header}"></div>
+
+<div class="wrap layout no-sidebar" th:if="${enabled}">
+  <main>
+    <article class="page-card">
+      <header class="page-head">
+        <h1 th:text="${singlePage.spec.title}">留言板</h1>
+        <p>随便说点什么，不需要理由。</p>
+      </header>
+
+      <div class="post-body" th:utext="${singlePage.content.content}">留言板说明</div>
+
+      <div class="comments" style="margin-top:30px"
+           th:if="${theme.config.post?.show_comment ?: true}">
+        <halo:comment group="content.halo.run" kind="SinglePage" th:name="${singlePage.metadata.name}"></halo:comment>
+      </div>
+    </article>
+  </main>
+</div>
+
+<div class="wrap" th:unless="${enabled}">
+  <div th:replace="~{modules/disabled :: panel('留言板', '请在主题设置 → 导航开关里打开「留言板」。')}"></div>
+</div>
+
+<div th:replace="~{modules/footer :: footer}"></div>
+
+<script th:src="@{/assets/js/main.js}" defer></script>
+</body>
+</html>

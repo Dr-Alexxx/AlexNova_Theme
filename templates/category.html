@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" data-theme="dark">
+<head th:replace="~{modules/head :: head(${'分类 · ' + category.spec.displayName})}"></head>
+<body th:with="enabled=${theme.config.nav?.show_categories ?: true}">
+<div th:replace="~{modules/header :: header}"></div>
+
+<div class="wrap layout no-sidebar" th:if="${enabled}">
+  <main>
+    <div class="section-head">
+      <h2 th:text="${category.spec.displayName}">分类名</h2>
+      <span class="slash">// category</span>
+      <div class="rule"></div>
+      <span class="aside-link" th:text="|${posts != null ? posts.total : 0} 篇|">0 篇</span>
+    </div>
+
+    <p style="color:var(--muted);margin:-8px 0 18px;font-size:13.5px"
+       th:if="${!#strings.isEmpty(category.spec.description)}"
+       th:text="${category.spec.description}">分类描述</p>
+
+    <div class="cards" th:if="${posts != null and !#lists.isEmpty(posts.items)}"
+         th:classappend="${theme.config.home?.columns == '1'} ? ' is-single' : ''">
+      <th:block th:each="p : ${posts.items}">
+        <div th:replace="~{modules/post-card :: card(${p})}"></div>
+      </th:block>
+    </div>
+
+    <div class="empty" th:if="${posts == null or #lists.isEmpty(posts.items)}">
+      <strong>这个分类下还没有文章</strong>
+    </div>
+
+    <div th:replace="~{modules/pager :: pager(${posts})}"></div>
+  </main>
+</div>
+
+<div class="wrap" th:unless="${enabled}">
+  <div th:replace="~{modules/disabled :: panel('分类', '请在主题设置 → 导航开关里打开「分类」。')}"></div>
+</div>
+
+<div th:replace="~{modules/footer :: footer}"></div>
+
+<script th:src="@{/assets/js/main.js}" defer></script>
+</body>
+</html>

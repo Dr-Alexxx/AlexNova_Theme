@@ -1,0 +1,8 @@
+<div class="center-box" th:fragment="panel(title, hint)">
+  <div class="code">OFF</div>
+  <h1 th:text="|${title} · 该功能未开启|">该功能未开启</h1>
+  <p th:text="${hint}">站长还没有在主题设置里打开这个页面。</p>
+  <p style="margin-top:22px">
+    <a class="btn ghost" th:href="@{/}">← 返回首页</a>
+  </p>
+</div>

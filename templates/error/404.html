@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" data-theme="dark">
+<head th:replace="~{modules/head :: head('页面不存在')}"></head>
+<body>
+<div th:replace="~{modules/header :: header}"></div>
+
+<div class="wrap">
+  <div class="center-box">
+    <img class="illus only-dark" th:src="@{/assets/img/404-dark.webp}" alt="" width="220" height="220">
+    <img class="illus only-light" th:src="@{/assets/img/404-light.webp}" alt="" width="220" height="220">
+
+    <h1>这里什么都没有</h1>
+    <p class="err-code mono">ERROR 404 · PAGE NOT FOUND</p>
+    <p style="margin-top:14px">页面可能被移动了，或者链接写错了。</p>
+
+    <p style="margin-top:24px;display:flex;gap:10px;justify-content:center">
+      <a class="btn" th:href="@{/}">← 回到首页</a>
+      <a class="btn ghost" th:href="@{${site.routes?.archivesUri ?: '/archives'}}">看看归档</a>
+    </p>
+  </div>
+</div>
+
+<div th:replace="~{modules/footer :: footer}"></div>
+
+<script th:src="@{/assets/js/main.js}" defer></script>
+</body>
+</html>
