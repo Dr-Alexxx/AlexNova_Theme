@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" data-theme="dark">
-<head th:replace="~{modules/head :: head(${'作者 · ' + author.displayName})}"></head>
+<head th:replace="~{modules/head :: head(${'作者 · ' + author.spec.displayName})}"></head>
 <body th:with="enabled=${theme.config.nav?.show_authors ?: false}">
 <div th:replace="~{modules/header :: header}"></div>
 
@@ -8,13 +8,13 @@
   <main>
     <div class="page-card" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:22px">
       <div class="avatar" style="margin:0;width:66px;height:66px;border-radius:16px">
-        <img th:if="${!#strings.isEmpty(author.avatar)}" th:src="${author.avatar}" alt="">
-        <img th:if="${#strings.isEmpty(author.avatar)}" th:src="@{/assets/img/avatar-default.webp}" alt="">
+        <img th:if="${!#strings.isEmpty(author.spec.avatar)}" th:src="${author.spec.avatar}" alt="">
+        <img th:if="${#strings.isEmpty(author.spec.avatar)}" th:src="@{/assets/img/avatar-default.webp}" alt="">
       </div>
       <div style="flex:1;min-width:200px">
-        <h1 style="font-size:23px" th:text="${author.displayName}">作者</h1>
+        <h1 style="font-size:23px" th:text="${author.spec.displayName}">作者</h1>
         <p style="color:var(--muted);font-size:13.5px;margin-top:4px"
-           th:text="${#strings.isEmpty(author.bio) ? '这个人很懒，什么都没写。' : author.bio}">简介</p>
+           th:text="${#strings.isEmpty(author.spec.bio) ? '这个人很懒，什么都没写。' : author.spec.bio}">简介</p>
       </div>
       <div style="text-align:right">
         <div class="mono" style="font-size:22px;font-weight:700;color:var(--accent-ink)"
@@ -44,6 +44,6 @@
 
 <div th:replace="~{modules/footer :: footer}"></div>
 
-<script th:src="@{/assets/js/main.js}" defer></script>
+<script th:src="@{/assets/js/main.js?v={v}(v=${theme.spec.version})}" defer></script>
 </body>
 </html>

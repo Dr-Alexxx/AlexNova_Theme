@@ -61,7 +61,7 @@
         <div class="share-row" th:if="${showShare}">
           <span class="label">SHARE</span>
           <button type="button" data-copy-link>复制链接</button>
-          <a th:href="|https://twitter.com/intent/tweet?text=${#uris.escapeQueryParam(post.spec.title)}&amp;url=${#uris.escapeQueryParam(post.status.permalink)}|"
+          <a th:href="|https://twitter.com/intent/tweet?text=${#uris.escapeQueryParam(post.spec.title)}&amp;url=${#uris.escapeQueryParam(site.url + post.status.permalink)}|"
              target="_blank" rel="noopener">X</a>
           <a th:if="${!#strings.isEmpty(theme.config.basic?.social_email)}"
              th:href="|mailto:${theme.config.basic.social_email}?subject=${#uris.escapeQueryParam(post.spec.title)}|">邮件</a>
@@ -100,7 +100,7 @@
 
 <div th:replace="~{modules/footer :: footer}"></div>
 
-<script th:src="@{/assets/js/highlight.min.js}" defer></script>
-<script th:src="@{/assets/js/main.js}" defer></script>
+<script th:src="@{/assets/js/highlight.min.js?v={v}(v=${theme.spec.version})}" defer></script>
+<script th:src="@{/assets/js/main.js?v={v}(v=${theme.spec.version})}" defer></script>
 </body>
 </html>

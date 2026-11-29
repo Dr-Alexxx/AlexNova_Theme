@@ -2,9 +2,10 @@
        th:with="sb=${theme.config.sidebar},
                 basic=${theme.config.basic},
                 showAuthor=${sb?.show_author ?: true},
-                showTags=${sb?.show_tags ?: true},
+                showTags=${sb?.show_tag_cloud ?: true},
                 showHot=${sb?.show_hot ?: true},
-                showStats=${sb?.show_stats ?: false},
+                showStats=${sb?.show_site_stats ?: false},
+                stats=${( sb?.show_site_stats ?: false) ? siteStatsFinder.getStats() : null},
                 avatar=${basic?.author_avatar},
                 name=${#strings.isEmpty(basic?.author_name) ? site.title : basic.author_name},
                 initial=${#strings.isEmpty(basic?.author_name) ? 'A' : #strings.substring(basic.author_name, 0, 1)}">
@@ -21,7 +22,7 @@
        th:if="${!#strings.isEmpty(basic?.author_bio)}"
        th:text="${basic.author_bio}">写代码，也写下为什么。</p>
 
-    <div class="stats" th:if="${showStats}" th:with="s=${siteStatsFinder.getStats()}">
+    <div class="stats" th:if="${showStats}" th:with="s=${stats}">
       <div><b th:text="${s != null ? s.post : 0}">0</b><span>POSTS</span></div>
       <div><b th:text="${s != null ? s.visit : 0}">0</b><span>VIEWS</span></div>
       <div><b th:text="${s != null ? s.comment : 0}">0</b><span>COMMENTS</span></div>
@@ -59,7 +60,7 @@
     <div class="empty" th:if="${hots == null or #lists.isEmpty(hots)}" style="padding:16px 8px;font-size:12px">还没有文章</div>
   </div>
 
-  <div class="panel" th:if="${showStats}" th:with="s=${siteStatsFinder.getStats()}">
+  <div class="panel" th:if="${showStats}" th:with="s=${stats}">
     <div class="panel-title">站点</div>
     <div class="hot-list">
       <a th:href="@{/}"><span>文章</span><span style="margin-left:auto" th:text="${s != null ? s.post : 0}">0</span></a>

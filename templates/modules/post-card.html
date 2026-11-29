@@ -19,7 +19,7 @@
      th:text="${p.status.excerpt}">文章摘要内容。</p>
 
   <div class="card-foot">
-    <th:block th:if="${cfg?.show_tags ?: true}">
+    <th:block th:if="${cfg?.show_card_tags ?: true}">
       <span class="chip" th:each="t, ts : ${tagList}" th:if="${ts.index < 2}" th:text="|#${t.spec.displayName}|">#rust</span>
     </th:block>
     <span class="card-go">→</span>

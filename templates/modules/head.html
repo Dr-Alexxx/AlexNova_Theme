@@ -1,6 +1,4 @@
 <head th:fragment="head(pageTitle)">
   <th:block th:replace="~{modules/head-base :: base}"></th:block>
   <title th:text="${#strings.isEmpty(pageTitle) ? site.title : pageTitle + ' · ' + site.title}">AlexNova</title>
-  <meta name="description"
-        th:attr="content=${#strings.isEmpty(site.subtitle) ? site.title : site.subtitle}">
 </head>

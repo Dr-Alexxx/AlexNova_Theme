@@ -7,13 +7,13 @@ spec:
   author:
     name: AlexNova
     website: https://github.com/Dr-Alexxx
-  description: 一个克制的极客风个人技术博客主题。双列文章卡片、深浅双主题、20 个页面模板，所有功能可在后台逐个开关。
+  description: 一个克制的极客风个人技术博客主题。双列文章卡片、深浅双主题、21 个页面模板，所有功能可在后台逐个开关。
   homepage: https://github.com/Dr-Alexxx/AlexNova_Theme
   repo: https://github.com/Dr-Alexxx/AlexNova_Theme
   issues: https://github.com/Dr-Alexxx/AlexNova_Theme/issues
   settingName: "theme-alexnova-setting"
   configMapName: "theme-alexnova-configmap"
-  version: 1.0.2
+  version: 1.0.3
   requires: ">=2.24.1"
   license:
     - name: "MIT"

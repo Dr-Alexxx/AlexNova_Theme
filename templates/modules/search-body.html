@@ -7,7 +7,7 @@
 
   <div class="search-box">
     <input id="search-input" class="search-input" type="search"
-           placeholder="输入标题或摘要里的关键词…" autocomplete="off" autofocus>
+           placeholder="输入标题、摘要或标签里的关键词…" autocomplete="off" autofocus>
   </div>
   <div class="search-hint" id="search-hint">加载索引中…</div>
 
@@ -18,6 +18,7 @@
          th:attr="data-url=${p.status.permalink},
                   data-title=${p.spec.title},
                   data-excerpt=${p.status.excerpt},
+                  data-tags=${#lists.isEmpty(p.tags) ? '' : #strings.listJoin(p.tags.![spec.displayName], ' ')},
                   data-date=${#temporals.format(p.spec.publishTime, 'yyyy-MM-dd')}"></div>
   </div>
 </div>
