@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" data-theme="dark"
+      th:fragment="html(head, content)">
+<head>
+  <th:block th:replace="~{modules/head-base :: base}"></th:block>
+  <th:block th:if="${head == null}">
+    <title th:text="${site.title}">AlexNova</title>
+  </th:block>
+  <th:block th:if="${head != null}" th:insert="${head}"></th:block>
+</head>
+<body>
+  <div th:replace="~{modules/header :: header}"></div>
+
+  <div class="wrap layout no-sidebar">
+    <main>
+      <th:block th:insert="${content}"></th:block>
+    </main>
+  </div>
+
+  <div th:replace="~{modules/footer :: footer}"></div>
+
+  <script th:src="@{/assets/js/highlight.min.js}" defer></script>
+  <script th:src="@{/assets/js/main.js}" defer></script>
+</body>
+</html>

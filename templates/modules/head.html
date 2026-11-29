@@ -1,34 +1,6 @@
-<head th:fragment="head(pageTitle)" th:with="mono=${theme.config.appearance?.mono_body ?: false}">
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0f1216">
-  <meta name="color-scheme" content="dark light">
+<head th:fragment="head(pageTitle)">
+  <th:block th:replace="~{modules/head-base :: base}"></th:block>
   <title th:text="${#strings.isEmpty(pageTitle) ? site.title : pageTitle + ' · ' + site.title}">AlexNova</title>
   <meta name="description"
         th:attr="content=${#strings.isEmpty(site.subtitle) ? site.title : site.subtitle}">
-
-  <link rel="icon" th:if="${!#strings.isEmpty(site.favicon)}" th:href="${site.favicon}">
-  <link rel="icon" th:if="${#strings.isEmpty(site.favicon)}" th:href="@{/assets/img/favicon.png}">
-
-  <link rel="alternate" type="application/rss+xml"
-        th:href="${#strings.isEmpty(theme.config.basic?.social_rss) ? '/rss.xml' : theme.config.basic.social_rss}"
-        th:title="${site.title}">
-
-  <link rel="stylesheet" th:href="@{/assets/css/main.css}">
-
-  <style th:text="|:root{--accent:${theme.config.appearance?.accent_color ?: '#5ee0c0'};--content-w:${theme.config.appearance?.content_width ?: '1180'}px;--radius:${theme.config.appearance?.radius ?: '13'}px}|"></style>
-
-  <script th:inline="javascript">
-    (function () {
-      var def = /*[[${theme.config.appearance?.default_theme ?: 'system'}]]*/ "system";
-      var mono = /*[[${mono}]]*/ false;
-      var saved = null;
-      try { saved = localStorage.getItem("alexnova-theme"); } catch (e) {}
-      var mode = saved || (def === "system"
-        ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
-        : def);
-      document.documentElement.dataset.theme = mode;
-      if (mono) document.documentElement.classList.add("is-mono");
-    })();
-  </script>
 </head>
