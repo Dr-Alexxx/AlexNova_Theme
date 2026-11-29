@@ -15,6 +15,11 @@ spec:
           label: 作者显示名
           value: "AlexNova"
           help: 显示在侧边栏作者卡、文章页和页脚。
+        - $formkit: text
+          name: author_handle
+          label: 用户名 / handle
+          value: "Dr-Alexxx"
+          help: 显示在作者卡片名字下方，会自动加 @ 前缀。
         - $formkit: textarea
           name: author_bio
           label: 一句话简介

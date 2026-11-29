@@ -561,7 +561,7 @@ main { min-width: 0; }
 
 .socials a:hover { color: var(--accent-ink); border-color: var(--accent-line); }
 
-.socials svg { width: 14px; height: 14px; }
+.socials svg { width: 15px; height: 15px; }
 
 .tag-cloud { display: flex; flex-wrap: wrap; gap: 7px; }
 
