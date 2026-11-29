@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" data-theme="dark">
+<head th:replace="~{modules/head :: head('搜索')}"></head>
+<body>
+<div th:replace="~{modules/header :: header}"></div>
+
+<div class="wrap layout no-sidebar">
+  <main>
+    <div th:replace="~{modules/search-body :: box}"></div>
+  </main>
+</div>
+
+<div th:replace="~{modules/footer :: footer}"></div>
+
+<script th:src="@{/assets/js/main.js}" defer></script>
+</body>
+</html>

@@ -1297,3 +1297,19 @@ html[data-theme="light"] .hljs-property { color: #9a4a00; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- 19. search widget (plugin-search-widget) ---------- */
+:root {
+  --halo-search-widget-base-font-size: 14px;
+  --halo-search-widget-base-font-family: var(--font-sans);
+  --halo-search-widget-base-rounded: 12px;
+  --halo-search-widget-base-bg-color: var(--card);
+  --halo-search-widget-primary-color: var(--accent);
+  --halo-search-widget-muted-color: var(--muted);
+  --halo-search-widget-content-color: var(--fg);
+  --halo-search-widget-modal-bg-color: var(--bg-soft);
+  --halo-search-widget-modal-layer-color: rgba(0, 0, 0, 0.6);
+  --halo-search-widget-hit-bg-color: var(--card-hover);
+  --halo-search-widget-divider-color: var(--border);
+  --halo-search-widget-kbd-border-color: var(--border);
+}
