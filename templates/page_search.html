@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" data-theme="dark">
+<head th:replace="~{modules/head :: head(${singlePage.spec.title})}"></head>
+<body th:with="enabled=${theme.config.nav?.show_search ?: false}">
+<div th:replace="~{modules/header :: header}"></div>
+
+<div class="wrap layout no-sidebar" th:if="${enabled}">
+  <main>
+    <div class="section-head">
+      <h2>搜索</h2>
+      <span class="slash">// search</span>
+      <div class="rule"></div>
+    </div>
+
+    <div class="search-box">
+      <input id="search-input" class="search-input" type="search"
+             placeholder="输入标题或摘要里的关键词…" autocomplete="off" autofocus>
+    </div>
+    <div class="search-hint" id="search-hint">加载索引中…</div>
+
+    <div id="search-results"></div>
+
+    <div id="search-source" hidden>
+      <div data-post="" th:each="p : ${postFinder.listAll()}"
+           th:attr="data-url=${p.status.permalink},
+                    data-title=${p.spec.title},
+                    data-excerpt=${p.status.excerpt},
+                    data-date=${#temporals.format(p.spec.publishTime, 'yyyy-MM-dd')}"></div>
+    </div>
+
+    <div class="page-card" style="margin-top:26px"
+         th:if="${singlePage.content != null and !#strings.isEmpty(singlePage.content.content)}">
+      <div class="post-body" th:utext="${singlePage.content.content}">搜索页说明</div>
+    </div>
+  </main>
+</div>
+
+<div class="wrap" th:unless="${enabled}">
+  <div th:replace="~{modules/disabled :: panel('搜索', '请在主题设置 → 导航开关里打开「搜索」。')}"></div>
+</div>
+
+<div th:replace="~{modules/footer :: footer}"></div>
+
+<script th:src="@{/assets/js/main.js}" defer></script>
+</body>
+</html>

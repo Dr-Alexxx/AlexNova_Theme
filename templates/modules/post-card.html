@@ -1,0 +1,27 @@
+<a class="card" th:fragment="card(p)" th:href="@{${p.status.permalink}}"
+   th:classappend="${(p.spec.pinned ?: false) ? 'is-pinned' : ''}"
+   th:with="cfg=${theme.config.home},
+            catList=${p.categories},
+            tagList=${p.tags}">
+  <div class="card-top">
+    <span class="card-cat"
+          th:if="${(cfg?.show_category ?: true) and !#lists.isEmpty(catList)}"
+          th:text="${catList[0].spec.displayName}">技术</span>
+    <span class="card-dot" th:if="${(cfg?.show_category ?: true) and !#lists.isEmpty(catList)}"></span>
+    <span class="card-date" th:text="${#temporals.format(p.spec.publishTime, 'yyyy-MM-dd')}">2026-11-24</span>
+  </div>
+
+  <h3 th:text="${p.spec.title}">文章标题</h3>
+
+  <p class="card-excerpt"
+     th:classappend="|lines-${cfg?.excerpt_lines ?: '2'}|"
+     th:if="${!#strings.isEmpty(p.status.excerpt)}"
+     th:text="${p.status.excerpt}">文章摘要内容。</p>
+
+  <div class="card-foot">
+    <th:block th:if="${cfg?.show_tags ?: true}">
+      <span class="chip" th:each="t, ts : ${tagList}" th:if="${ts.index < 2}" th:text="|#${t.spec.displayName}|">#rust</span>
+    </th:block>
+    <span class="card-go">→</span>
+  </div>
+</a>

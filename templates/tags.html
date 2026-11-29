@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" data-theme="dark">
+<head th:replace="~{modules/head :: head('标签')}"></head>
+<body th:with="enabled=${theme.config.nav?.show_tags ?: true}">
+<div th:replace="~{modules/header :: header}"></div>
+
+<div class="wrap layout no-sidebar" th:if="${enabled}">
+  <main>
+    <div class="section-head">
+      <h2>标签</h2>
+      <span class="slash">// tags</span>
+      <div class="rule"></div>
+      <span class="aside-link" th:text="|共 ${tags == null ? 0 : #lists.size(tags)} 个|">共 0 个</span>
+    </div>
+
+    <div class="tag-wall" th:if="${tags != null and !#lists.isEmpty(tags)}">
+      <a th:each="t : ${tags}" th:href="@{${t.status.permalink}}">
+        <span th:text="${t.spec.displayName}">Rust</span>
+        <span class="n" th:text="${t.postCount}">12</span>
+      </a>
+    </div>
+
+    <div class="empty" th:if="${tags == null or #lists.isEmpty(tags)}">
+      <strong>还没有标签</strong>
+      给文章打上标签，这里会自动汇总。
+    </div>
+  </main>
+</div>
+
+<div class="wrap" th:unless="${enabled}">
+  <div th:replace="~{modules/disabled :: panel('标签', '请在主题设置 → 导航开关里打开「标签」。')}"></div>
+</div>
+
+<div th:replace="~{modules/footer :: footer}"></div>
+
+<script th:src="@{/assets/js/main.js}" defer></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" data-theme="dark">
+<head th:replace="~{modules/head :: head(${singlePage.spec.title})}"></head>
+<body th:with="enabled=${theme.config.nav?.show_bookmarks ?: false},
+               bookmarks=${theme.config.data?.bookmarks}">
+<div th:replace="~{modules/header :: header}"></div>
+
+<div class="wrap layout no-sidebar" th:if="${enabled}">
+  <main>
+    <div class="section-head">
+      <h2 th:text="${singlePage.spec.title}">书签导航</h2>
+      <span class="slash">// bookmarks</span>
+      <div class="rule"></div>
+      <span class="aside-link" th:text="|共 ${bookmarks == null ? 0 : #lists.size(bookmarks)} 条|">共 0 条</span>
+    </div>
+
+    <div class="bookmark-list" th:if="${bookmarks != null and !#lists.isEmpty(bookmarks)}">
+      <th:block th:each="b, bs : ${bookmarks}">
+        <div class="bm">
+          <h3 th:if="${bs.first or b.group != bookmarks[bs.index - 1].group}"
+              th:text="${#strings.isEmpty(b.group) ? '未分组' : b.group}">常用</h3>
+          <a th:if="${!#strings.isEmpty(b.name)}" th:href="${b.url}" target="_blank" rel="noopener">
+            <span class="n" th:text="${b.name}">名称</span>
+            <span class="d" th:text="${#strings.isEmpty(b.desc) ? b.url : b.desc}">说明</span>
+          </a>
+        </div>
+      </th:block>
+    </div>
+
+    <div class="empty" th:if="${bookmarks == null or #lists.isEmpty(bookmarks)}">
+      <strong>还没有书签</strong>
+      去「主题设置 → 页面数据 → 书签导航」里添加。
+    </div>
+
+    <div class="page-card" style="margin-top:22px"
+         th:if="${singlePage.content != null and !#strings.isEmpty(singlePage.content.content)}">
+      <div class="post-body" th:utext="${singlePage.content.content}">书签说明</div>
+    </div>
+  </main>
+</div>
+
+<div class="wrap" th:unless="${enabled}">
+  <div th:replace="~{modules/disabled :: panel('书签导航', '请在主题设置 → 导航开关里打开「书签导航」。')}"></div>
+</div>
+
+<div th:replace="~{modules/footer :: footer}"></div>
+
+<script th:src="@{/assets/js/main.js}" defer></script>
+</body>
+</html>

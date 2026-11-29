@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" data-theme="dark">
+<head th:replace="~{modules/head :: head(${singlePage.spec.title})}"></head>
+<body th:with="enabled=${theme.config.nav?.show_projects ?: false},
+               projects=${theme.config.data?.projects}">
+<div th:replace="~{modules/header :: header}"></div>
+
+<div class="wrap layout no-sidebar" th:if="${enabled}">
+  <main>
+    <div class="section-head">
+      <h2 th:text="${singlePage.spec.title}">项目</h2>
+      <span class="slash">// projects</span>
+      <div class="rule"></div>
+      <span class="aside-link" th:text="|共 ${projects == null ? 0 : #lists.size(projects)} 个|">共 0 个</span>
+    </div>
+
+    <div class="grid-2">
+      <a class="project-card" th:each="p : ${projects}" th:href="${p.url}" target="_blank" rel="noopener"
+         th:if="${!#strings.isEmpty(p.name)}">
+        <div class="head">
+          <h3 th:text="${p.name}">项目名</h3>
+          <span class="status" th:classappend="${p.status ?: 'active'}"
+                th:text="${p.status == 'archived' ? '已归档' : (p.status == 'wip' ? '实验中' : '维护中')}">维护中</span>
+        </div>
+        <p th:text="${#strings.isEmpty(p.desc) ? '—' : p.desc}">简介</p>
+        <div class="tags" th:if="${!#strings.isEmpty(p.tags)}">
+          <span class="chip" th:each="t : ${#strings.arraySplit(p.tags, ',')}" th:text="${#strings.trim(t)}">Go</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="empty" th:if="${projects == null or #lists.isEmpty(projects)}">
+      <strong>还没有项目</strong>
+      去「主题设置 → 页面数据 → 项目」里添加。
+    </div>
+
+    <div class="page-card" style="margin-top:22px"
+         th:if="${singlePage.content != null and !#strings.isEmpty(singlePage.content.content)}">
+      <div class="post-body" th:utext="${singlePage.content.content}">项目说明</div>
+    </div>
+  </main>
+</div>
+
+<div class="wrap" th:unless="${enabled}">
+  <div th:replace="~{modules/disabled :: panel('项目', '请在主题设置 → 导航开关里打开「项目」。')}"></div>
+</div>
+
+<div th:replace="~{modules/footer :: footer}"></div>
+
+<script th:src="@{/assets/js/main.js}" defer></script>
+</body>
+</html>

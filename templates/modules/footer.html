@@ -1,0 +1,33 @@
+<footer class="site-footer" th:fragment="footer"
+        th:with="basic=${theme.config.basic},
+                 foot=${theme.config.footer},
+                 hasGithub=${!#strings.isEmpty(basic?.social_github)},
+                 hasTwitter=${!#strings.isEmpty(basic?.social_twitter)},
+                 hasEmail=${!#strings.isEmpty(basic?.social_email)},
+                 icp=${foot?.icp}">
+  <div class="wrap">
+    <div class="footer-inner">
+      <span th:text="${#strings.isEmpty(foot?.copyright) ? '© 2026 AlexNova' : foot.copyright}">© 2026 AlexNova</span>
+
+      <a th:if="${hasGithub}" th:href="${basic.social_github}" target="_blank" rel="noopener">GitHub</a>
+      <a th:if="${hasTwitter}" th:href="${basic.social_twitter}" target="_blank" rel="noopener">X</a>
+      <a th:if="${hasEmail}" th:href="|mailto:${basic.social_email}|">Email</a>
+      <a th:href="${#strings.isEmpty(basic?.social_rss) ? '/rss.xml' : basic.social_rss}" target="_blank" rel="noopener">RSS</a>
+
+      <span class="right">
+        <span>Powered by <a href="https://halo.run" target="_blank" rel="noopener">Halo</a></span>
+        <span>·</span>
+        <span>Theme AlexNova</span>
+      </span>
+    </div>
+
+    <div class="footer-extra" th:if="${!#strings.isEmpty(foot?.extra)}" th:text="${foot.extra}"></div>
+
+    <div class="footer-extra" th:if="${!#strings.isEmpty(icp)}">
+      <a th:href="${#strings.isEmpty(foot?.icp_link) ? 'https://beian.miit.gov.cn/' : foot.icp_link}"
+         target="_blank" rel="noopener nofollow" th:text="${icp}">备案号</a>
+    </div>
+
+    <halo:footer></halo:footer>
+  </div>
+</footer>

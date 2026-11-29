@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" data-theme="dark">
+<head th:replace="~{modules/head :: head(${singlePage.spec.title})}"></head>
+<body th:with="basic=${theme.config.basic},
+               name=${#strings.isEmpty(basic?.author_name) ? site.title : basic.author_name},
+               initial=${#strings.isEmpty(basic?.author_name) ? 'A' : #strings.substring(basic.author_name, 0, 1)},
+               enabled=${theme.config.nav?.show_about ?: false}">
+<div th:replace="~{modules/header :: header}"></div>
+
+<div class="wrap layout no-sidebar" th:if="${enabled}">
+  <main>
+    <article class="page-card">
+      <div style="display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap;margin-bottom:26px">
+        <div class="avatar" style="margin:0;width:84px;height:84px">
+          <img th:if="${!#strings.isEmpty(basic?.author_avatar)}" th:src="${basic.author_avatar}" alt="">
+          <img th:if="${#strings.isEmpty(basic?.author_avatar)}" th:src="@{/assets/img/avatar-default.webp}" alt="">
+        </div>
+        <div style="flex:1;min-width:220px">
+          <h1 style="font-size:26px;letter-spacing:-.5px" th:text="${name}">AlexNova</h1>
+          <p style="color:var(--muted);margin-top:6px"
+             th:text="${#strings.isEmpty(basic?.author_bio) ? '这个人很懒，什么都没写。' : basic.author_bio}">简介</p>
+          <div class="socials" style="justify-content:flex-start;margin-top:12px">
+            <a th:if="${!#strings.isEmpty(basic?.social_github)}" th:href="${basic.social_github}"
+               target="_blank" rel="noopener">GitHub</a>
+            <a th:if="${!#strings.isEmpty(basic?.social_twitter)}" th:href="${basic.social_twitter}"
+               target="_blank" rel="noopener">X</a>
+            <a th:if="${!#strings.isEmpty(basic?.social_email)}" th:href="|mailto:${basic.social_email}|">Email</a>
+            <a th:href="${#strings.isEmpty(basic?.social_rss) ? '/rss.xml' : basic.social_rss}">RSS</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-body" th:utext="${singlePage.content.content}">关于页内容</div>
+    </article>
+  </main>
+</div>
+
+<div class="wrap" th:unless="${enabled}">
+  <div th:replace="~{modules/disabled :: panel('关于', '请在主题设置 → 导航开关里打开「关于」。')}"></div>
+</div>
+
+<div th:replace="~{modules/footer :: footer}"></div>
+
+<script th:src="@{/assets/js/main.js}" defer></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+apiVersion: theme.halo.run/v1alpha1
+kind: Theme
+metadata:
+  name: theme-alexnova
+spec:
+  displayName: AlexNova
+  author:
+    name: AlexNova
+    website: https://github.com/alexnova
+  description: 一个克制的极客风个人技术博客主题。双列文章卡片、深浅双主题、20 个页面模板，所有功能可在后台逐个开关。
+  homepage: https://github.com/alexnova/theme-alexnova
+  repo: https://github.com/alexnova/theme-alexnova
+  issues: https://github.com/alexnova/theme-alexnova/issues
+  settingName: "theme-alexnova-setting"
+  configMapName: "theme-alexnova-configmap"
+  version: 1.0.0
+  requires: ">=2.24.1"
+  license:
+    - name: "MIT"
+      url: "https://github.com/alexnova/theme-alexnova/blob/main/LICENSE"
+  customTemplates:
+    page:
+      - name: 关于
+        description: 作者介绍页，支持技能标签与时间线
+        file: page_about.html
+      - name: 友链
+        description: 友情链接墙，数据在主题设置里维护
+        file: page_links.html
+      - name: 项目
+        description: 项目/作品列表，数据在主题设置里维护
+        file: page_projects.html
+      - name: 留言板
+        description: 独立留言页，带评论区
+        file: page_guestbook.html
+      - name: 搜索
+        description: 纯前端站内搜索
+        file: page_search.html
+      - name: 时间轴
+        description: 按年月排列的全部文章
+        file: page_timeline.html
+      - name: 书签导航
+        description: 分组收藏的站点导航
+        file: page_bookmarks.html
+      - name: 站点统计
+        description: 文章、分类、标签、访问量概览
+        file: page_stats.html
+    post:
+      - name: 文档式
+        description: 无侧栏宽内容，适合长教程
+        file: post_doc.html
+    category:
+      - name: 三列卡片
+        description: 三列小卡片展示，适合知识库类分类
+        file: category_grid.html

@@ -1,0 +1,390 @@
+apiVersion: v1alpha1
+kind: Setting
+metadata:
+  name: theme-alexnova-setting
+spec:
+  forms:
+    # ==============================================================
+    # 基本信息
+    # ==============================================================
+    - group: basic
+      label: 基本信息
+      formSchema:
+        - $formkit: text
+          name: author_name
+          label: 作者显示名
+          value: "AlexNova"
+          help: 显示在侧边栏作者卡、文章页和页脚。
+        - $formkit: textarea
+          name: author_bio
+          label: 一句话简介
+          value: "写代码，也写下为什么。"
+          rows: 3
+        - $formkit: attachment
+          name: author_avatar
+          label: 作者头像
+          accepts:
+            - "image/*"
+          value: ""
+          help: 留空则使用主题自带的默认头像。
+        - $formkit: text
+          name: site_subtitle
+          label: 站点副标题
+          value: "记录、折腾、偶尔输出"
+          help: 显示在页头 Logo 右侧，留空则隐藏。
+        - $formkit: text
+          name: social_github
+          label: GitHub 地址
+          value: ""
+          placeholder: "https://github.com/yourname"
+        - $formkit: text
+          name: social_twitter
+          label: X / Twitter 地址
+          value: ""
+          placeholder: "https://x.com/yourname"
+        - $formkit: text
+          name: social_email
+          label: 邮箱
+          value: ""
+          placeholder: "you@example.com"
+        - $formkit: text
+          name: social_rss
+          label: RSS 地址
+          value: ""
+          help: 留空则自动指向 /rss.xml。
+
+    # ==============================================================
+    # 导航开关
+    # ==============================================================
+    - group: nav
+      label: 导航开关
+      formSchema:
+        - $formkit: switch
+          name: show_home
+          label: 首页
+          value: true
+        - $formkit: switch
+          name: show_archives
+          label: 归档
+          value: true
+        - $formkit: switch
+          name: show_tags
+          label: 标签
+          value: true
+        - $formkit: switch
+          name: show_categories
+          label: 分类
+          value: true
+        - $formkit: switch
+          name: show_authors
+          label: 作者页
+          value: false
+        - $formkit: switch
+          name: show_about
+          label: 关于
+          value: false
+          help: 需要先创建一个别名为 about 的独立页面。
+        - $formkit: switch
+          name: show_links
+          label: 友链
+          value: false
+          help: 需要先创建一个别名为 links 的独立页面。
+        - $formkit: switch
+          name: show_projects
+          label: 项目
+          value: false
+          help: 需要先创建一个别名为 projects 的独立页面。
+        - $formkit: switch
+          name: show_guestbook
+          label: 留言板
+          value: false
+          help: 需要先创建一个别名为 guestbook 的独立页面。
+        - $formkit: switch
+          name: show_search
+          label: 搜索
+          value: false
+          help: 需要先创建一个别名为 search 的独立页面。
+        - $formkit: switch
+          name: show_timeline
+          label: 时间轴
+          value: false
+          help: 需要先创建一个别名为 timeline 的独立页面。
+        - $formkit: switch
+          name: show_bookmarks
+          label: 书签导航
+          value: false
+          help: 需要先创建一个别名为 bookmarks 的独立页面。
+        - $formkit: switch
+          name: show_stats
+          label: 站点统计
+          value: false
+          help: 需要先创建一个别名为 stats 的独立页面。
+        - $formkit: text
+          name: custom_label
+          label: 「更多」下拉的标题
+          value: "更多"
+
+    # ==============================================================
+    # 首页
+    # ==============================================================
+    - group: home
+      label: 首页
+      formSchema:
+        - $formkit: radio
+          name: columns
+          label: 卡片列数
+          value: "2"
+          options:
+            - label: 两列
+              value: "2"
+            - label: 单列
+              value: "1"
+        - $formkit: radio
+          name: excerpt_lines
+          label: 摘要行数
+          value: "2"
+          options:
+            - label: 两行
+              value: "2"
+            - label: 三行
+              value: "3"
+        - $formkit: switch
+          name: show_category
+          label: 卡片显示分类
+          value: true
+        - $formkit: switch
+          name: show_tags
+          label: 卡片显示标签
+          value: true
+
+    # ==============================================================
+    # 侧边栏
+    # ==============================================================
+    - group: sidebar
+      label: 侧边栏
+      formSchema:
+        - $formkit: switch
+          name: show_author
+          label: 作者卡片
+          value: true
+        - $formkit: switch
+          name: show_tags
+          label: 标签云
+          value: true
+        - $formkit: switch
+          name: show_hot
+          label: 热门文章
+          value: true
+        - $formkit: switch
+          name: show_stats
+          label: 站点计数
+          value: false
+        - $formkit: switch
+          name: mobile_visible
+          label: 移动端也显示侧边栏
+          value: false
+          help: 默认在手机上隐藏，文章会排到侧边栏前面。
+
+    # ==============================================================
+    # 文章页
+    # ==============================================================
+    - group: post
+      label: 文章页
+      formSchema:
+        - $formkit: switch
+          name: show_toc
+          label: 目录（TOC）
+          value: true
+        - $formkit: switch
+          name: show_progress
+          label: 顶部阅读进度条
+          value: true
+        - $formkit: switch
+          name: show_copyright
+          label: 版权声明
+          value: true
+        - $formkit: switch
+          name: show_share
+          label: 分享按钮
+          value: true
+        - $formkit: switch
+          name: show_comment
+          label: 评论组件
+          value: true
+          help: 需要安装并启用评论插件，否则该区域不显示。
+        - $formkit: switch
+          name: show_prev_next
+          label: 上一篇 / 下一篇
+          value: true
+
+    # ==============================================================
+    # 外观
+    # ==============================================================
+    - group: appearance
+      label: 外观
+      formSchema:
+        - $formkit: select
+          name: default_theme
+          label: 默认配色
+          value: "system"
+          options:
+            - label: 跟随系统
+              value: "system"
+            - label: 深色
+              value: "dark"
+            - label: 浅色
+              value: "light"
+        - $formkit: color
+          name: accent_color
+          label: 强调色
+          value: "#5ee0c0"
+          help: 深色模式下的链接、标签和高亮颜色。
+        - $formkit: select
+          name: content_width
+          label: 内容宽度
+          value: "1180"
+          options:
+            - label: 1080px
+              value: "1080"
+            - label: 1180px
+              value: "1180"
+            - label: 1280px
+              value: "1280"
+        - $formkit: select
+          name: radius
+          label: 圆角
+          value: "13"
+          options:
+            - label: 小
+              value: "9"
+            - label: 中
+              value: "13"
+            - label: 大
+              value: "18"
+        - $formkit: switch
+          name: mono_body
+          label: 正文使用等宽字体
+          value: false
+          help: 更极客，但中文长文可读性会下降。
+
+    # ==============================================================
+    # 页脚
+    # ==============================================================
+    - group: footer
+      label: 页脚
+      formSchema:
+        - $formkit: text
+          name: copyright
+          label: 版权文案
+          value: "© 2026 AlexNova"
+        - $formkit: text
+          name: icp
+          label: 备案号
+          value: ""
+          help: 例如 粤ICP备xxxxxxxx号，留空则隐藏。
+        - $formkit: text
+          name: icp_link
+          label: 备案号链接
+          value: "https://beian.miit.gov.cn/"
+        - $formkit: textarea
+          name: extra
+          label: 页脚自定义文本
+          value: ""
+          rows: 2
+          help: 纯文本，会原样输出在版权行下方。
+
+    # ==============================================================
+    # 数据（友链 / 项目 / 书签）
+    # ==============================================================
+    - group: data
+      label: 页面数据
+      formSchema:
+        - $formkit: array
+          name: links
+          label: 友链
+          value: []
+          itemLabels:
+            - type: image
+              label: $value.avatar
+            - type: text
+              label: $value.name
+          children:
+            - $formkit: text
+              name: name
+              label: 站点名称
+              value: ""
+            - $formkit: text
+              name: url
+              label: 链接
+              value: ""
+            - $formkit: attachment
+              name: avatar
+              label: 头像 / 图标
+              accepts:
+                - "image/*"
+              value: ""
+            - $formkit: text
+              name: desc
+              label: 一句话介绍
+              value: ""
+        - $formkit: array
+          name: projects
+          label: 项目
+          value: []
+          itemLabels:
+            - type: text
+              label: $value.name
+          children:
+            - $formkit: text
+              name: name
+              label: 项目名称
+              value: ""
+            - $formkit: text
+              name: url
+              label: 链接
+              value: ""
+            - $formkit: text
+              name: desc
+              label: 简介
+              value: ""
+            - $formkit: text
+              name: tags
+              label: 技术标签
+              value: ""
+              help: 用逗号分隔，例如 Go,Rust,Redis
+            - $formkit: select
+              name: status
+              label: 状态
+              value: "active"
+              options:
+                - label: 维护中
+                  value: "active"
+                - label: 已归档
+                  value: "archived"
+                - label: 实验中
+                  value: "wip"
+        - $formkit: array
+          name: bookmarks
+          label: 书签导航
+          value: []
+          itemLabels:
+            - type: text
+              label: $value.name
+          children:
+            - $formkit: text
+              name: group
+              label: 分组
+              value: "常用"
+              help: 相同分组的书签会排在一起。
+            - $formkit: text
+              name: name
+              label: 名称
+              value: ""
+            - $formkit: text
+              name: url
+              label: 链接
+              value: ""
+            - $formkit: text
+              name: desc
+              label: 说明
+              value: ""

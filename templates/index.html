@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" data-theme="dark">
+<head th:replace="~{modules/head :: head('')}"></head>
+<body th:classappend="${(theme.config.sidebar?.mobile_visible ?: false) ? 'mobile-sidebar' : ''}" th:with="sb=${theme.config.sidebar},
+               home=${theme.config.home},
+               hasSidebar=${(sb?.show_author ?: true) or (sb?.show_tags ?: true) or (sb?.show_hot ?: true) or (sb?.show_stats ?: false)},
+               columns=${home?.columns ?: '2'},
+               rss=${#strings.isEmpty(theme.config.basic?.social_rss) ? '/rss.xml' : theme.config.basic.social_rss}">
+<div th:replace="~{modules/header :: header}"></div>
+
+<div class="wrap layout" th:classappend="${hasSidebar} ? '' : 'no-sidebar'">
+  <main>
+    <div class="section-head">
+      <h2>最新文章</h2>
+      <span class="slash">// latest</span>
+      <div class="rule"></div>
+      <a class="aside-link" th:if="${theme.config.nav?.show_archives ?: true}"
+         th:href="@{${site.routes?.archivesUri ?: '/archives'}}">全部文章 →</a>
+      <a class="aside-link" th:href="${rss}" target="_blank" rel="noopener">RSS ↗</a>
+    </div>
+
+    <div class="cards" th:classappend="${columns == '1'} ? ' is-single' : ''"
+         th:if="${posts != null and !#lists.isEmpty(posts.items)}">
+      <th:block th:each="p : ${posts.items}">
+        <div th:replace="~{modules/post-card :: card(${p})}"></div>
+      </th:block>
+    </div>
+
+    <div class="empty" th:if="${posts == null or #lists.isEmpty(posts.items)}">
+      <strong>还没有文章</strong>
+      去后台发布第一篇吧。
+    </div>
+
+    <div th:replace="~{modules/pager :: pager(${posts})}"></div>
+  </main>
+
+  <th:block th:if="${hasSidebar}">
+    <div th:replace="~{modules/sidebar :: sidebar}"></div>
+  </th:block>
+</div>
+
+<div th:replace="~{modules/footer :: footer}"></div>
+
+<script th:src="@{/assets/js/highlight.min.js}" defer></script>
+<script th:src="@{/assets/js/main.js}" defer></script>
+</body>
+</html>

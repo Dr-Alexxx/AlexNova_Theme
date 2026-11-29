@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" data-theme="dark">
+<head th:replace="~{modules/head :: head(${post.spec.title})}"></head>
+<body th:with="cfg=${theme.config.post},
+               showToc=${cfg?.show_toc ?: true},
+               showProgress=${cfg?.show_progress ?: true},
+               showCopyright=${cfg?.show_copyright ?: true},
+               showShare=${cfg?.show_share ?: true},
+               showComment=${cfg?.show_comment ?: true},
+               showPrevNext=${cfg?.show_prev_next ?: true},
+               reading=${post.content != null ? #numbers.formatInteger(post.content.content.length() / 400.0, 0) : 1}">
+<div class="progress-bar" th:if="${showProgress}"></div>
+<div th:replace="~{modules/header :: header}"></div>
+
+<div class="wrap layout layout-post" th:classappend="${showToc} ? '' : ' no-sidebar'">
+  <main>
+    <article>
+      <header class="article-head">
+        <nav class="crumbs" aria-label="面包屑">
+          <a th:href="@{/}">首页</a>
+          <th:block th:if="${post.categories != null and !#lists.isEmpty(post.categories)}">
+            <span class="sep">/</span>
+            <a th:href="@{${post.categories[0].status.permalink}}"
+               th:text="${post.categories[0].spec.displayName}">分类</a>
+          </th:block>
+        </nav>
+
+        <h1 class="article-title" th:text="${post.spec.title}">文章标题</h1>
+
+        <div class="article-meta">
+          <time class="mono" th:datetime="${post.spec.publishTime}"
+                th:text="${#temporals.format(post.spec.publishTime, 'yyyy-MM-dd')}">2026-11-24</time>
+          <span class="dot"></span>
+          <span th:text="|${reading} 分钟阅读|">5 分钟阅读</span>
+          <th:block th:if="${post.owner != null}">
+            <span class="dot"></span>
+            <a th:href="@{${post.owner.permalink}}" th:text="${post.owner.displayName}">作者</a>
+          </th:block>
+          <th:block th:if="${post.stats != null and post.stats.visit != null and post.stats.visit > 0}">
+            <span class="dot"></span>
+            <span class="mono" th:text="|${post.stats.visit} 次浏览|">128 次浏览</span>
+          </th:block>
+        </div>
+
+        <div class="article-tags" th:if="${post.tags != null and !#lists.isEmpty(post.tags)}">
+          <a th:each="t : ${post.tags}" th:href="@{${t.status.permalink}}"
+             th:text="|#${t.spec.displayName}|">#rust</a>
+        </div>
+      </header>
+
+      <div class="post-body" th:utext="${post.content.content}">正文内容</div>
+
+      <div class="post-foot">
+        <div class="copyright" th:if="${showCopyright}">
+          <b th:text="${post.spec.title}">文章标题</b><br>
+          本文作者 <b th:text="${#strings.isEmpty(theme.config.basic?.author_name) ? site.title : theme.config.basic.author_name}">AlexNova</b>，
+          首发于 <b th:text="${site.title}">AlexNova</b>。转载请注明出处。<br>
+          原文链接：<a th:href="@{${post.status.permalink}}" th:text="${post.status.permalink}">链接</a>
+        </div>
+
+        <div class="share-row" th:if="${showShare}">
+          <span class="label">SHARE</span>
+          <button type="button" data-copy-link>复制链接</button>
+          <a th:href="|https://twitter.com/intent/tweet?text=${#uris.escapeQueryParam(post.spec.title)}&amp;url=${#uris.escapeQueryParam(post.status.permalink)}|"
+             target="_blank" rel="noopener">X</a>
+          <a th:if="${!#strings.isEmpty(theme.config.basic?.social_email)}"
+             th:href="|mailto:${theme.config.basic.social_email}?subject=${#uris.escapeQueryParam(post.spec.title)}|">邮件</a>
+        </div>
+
+        <nav class="post-nav" th:if="${showPrevNext}"
+             th:with="nav=${postFinder.cursor(post.metadata.name)}">
+          <th:block th:if="${nav != null and nav.previous != null}">
+            <a th:href="@{${nav.previous.status.permalink}}">
+              <span class="dir">← PREV</span>
+              <span class="t" th:text="${nav.previous.spec.title}">上一篇</span>
+            </a>
+          </th:block>
+          <th:block th:if="${nav != null and nav.next != null}">
+            <a class="next" th:href="@{${nav.next.status.permalink}}">
+              <span class="dir">NEXT →</span>
+              <span class="t" th:text="${nav.next.spec.title}">下一篇</span>
+            </a>
+          </th:block>
+        </nav>
+
+        <div class="comments" th:if="${showComment and (post.spec.allowComment ?: true)}">
+          <halo:comment group="content.halo.run" kind="Post" th:name="${post.metadata.name}"></halo:comment>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <aside class="post-aside" th:if="${showToc}">
+    <div class="toc">
+      <div class="toc-title">目录 / TOC</div>
+      <div class="toc-inner" id="toc-list"></div>
+    </div>
+  </aside>
+</div>
+
+<div th:replace="~{modules/footer :: footer}"></div>
+
+<script th:src="@{/assets/js/highlight.min.js}" defer></script>
+<script th:src="@{/assets/js/main.js}" defer></script>
+</body>
+</html>

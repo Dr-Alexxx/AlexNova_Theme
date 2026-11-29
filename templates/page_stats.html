@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" data-theme="dark">
+<head th:replace="~{modules/head :: head(${singlePage.spec.title})}"></head>
+<body th:with="enabled=${theme.config.nav?.show_stats ?: false},
+               s=${siteStatsFinder.getStats()},
+               tags=${tagFinder.listAll()}">
+<div th:replace="~{modules/header :: header}"></div>
+
+<div class="wrap layout no-sidebar" th:if="${enabled}">
+  <main>
+    <div class="section-head">
+      <h2 th:text="${singlePage.spec.title}">站点统计</h2>
+      <span class="slash">// stats</span>
+      <div class="rule"></div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box"><div class="k" th:text="${s != null ? s.post : 0}">0</div><div class="v">Posts</div></div>
+      <div class="stat-box"><div class="k" th:text="${s != null ? s.category : 0}">0</div><div class="v">Categories</div></div>
+      <div class="stat-box"><div class="k" th:text="${tags == null ? 0 : #lists.size(tags)}">0</div><div class="v">Tags</div></div>
+      <div class="stat-box"><div class="k" th:text="${s != null ? s.visit : 0}">0</div><div class="v">Visits</div></div>
+      <div class="stat-box"><div class="k" th:text="${s != null ? s.comment : 0}">0</div><div class="v">Comments</div></div>
+      <div class="stat-box"><div class="k" th:text="${s != null ? s.upvote : 0}">0</div><div class="v">Upvotes</div></div>
+    </div>
+
+    <div class="page-card" style="margin-top:22px"
+         th:if="${singlePage.content != null and !#strings.isEmpty(singlePage.content.content)}">
+      <div class="post-body" th:utext="${singlePage.content.content}">统计说明</div>
+    </div>
+  </main>
+</div>
+
+<div class="wrap" th:unless="${enabled}">
+  <div th:replace="~{modules/disabled :: panel('站点统计', '请在主题设置 → 导航开关里打开「站点统计」。')}"></div>
+</div>
+
+<div th:replace="~{modules/footer :: footer}"></div>
+
+<script th:src="@{/assets/js/main.js}" defer></script>
+</body>
+</html>

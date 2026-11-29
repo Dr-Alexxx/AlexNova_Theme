@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" data-theme="dark">
+<head th:replace="~{modules/head :: head(${singlePage.spec.title})}"></head>
+<body th:with="enabled=${theme.config.nav?.show_timeline ?: false},
+               arc=${postFinder.archives(1, 200)}">
+<div th:replace="~{modules/header :: header}"></div>
+
+<div class="wrap layout no-sidebar" th:if="${enabled}">
+  <main>
+    <div class="section-head">
+      <h2 th:text="${singlePage.spec.title}">时间轴</h2>
+      <span class="slash">// timeline</span>
+      <div class="rule"></div>
+    </div>
+
+    <div th:each="y : ${arc != null ? arc.items : null}">
+      <div class="year-title">
+        <span th:text="${y.year}">2026</span>
+        <span class="n" th:text="|${#lists.size(y.months)} MONTHS|">12 MONTHS</span>
+        <div class="rule"></div>
+      </div>
+      <div th:each="m : ${y.months}">
+        <div class="month-title" th:text="${m.month}">11</div>
+        <a class="archive-item" th:each="p : ${m.posts}" th:href="@{${p.status.permalink}}">
+          <span class="d" th:text="${#temporals.format(p.spec.publishTime, 'MM-dd')}">11-24</span>
+          <span class="t" th:text="${p.spec.title}">文章标题</span>
+          <span class="c" th:if="${p.categories != null and !#lists.isEmpty(p.categories)}"
+                th:text="${p.categories[0].spec.displayName}">分类</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="empty" th:if="${arc == null or #lists.isEmpty(arc.items)}">
+      <strong>还没有文章</strong>
+      发布了第一篇之后，这里会自动出现时间轴。
+    </div>
+
+    <div class="page-card" style="margin-top:22px"
+         th:if="${singlePage.content != null and !#strings.isEmpty(singlePage.content.content)}">
+      <div class="post-body" th:utext="${singlePage.content.content}">时间轴说明</div>
+    </div>
+  </main>
+</div>
+
+<div class="wrap" th:unless="${enabled}">
+  <div th:replace="~{modules/disabled :: panel('时间轴', '请在主题设置 → 导航开关里打开「时间轴」。')}"></div>
+</div>
+
+<div th:replace="~{modules/footer :: footer}"></div>
+
+<script th:src="@{/assets/js/main.js}" defer></script>
+</body>
+</html>
